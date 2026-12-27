@@ -26,7 +26,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     features = []
     report = {
-        "model": "SCWRF", "cycle": args.cycle, "window_minutes": args.window_minutes,
+        "model": "SCWRFLocalCoast", "cycle": args.cycle, "window_minutes": args.window_minutes,
         "bounds": {"south": BOUNDS[0], "north": BOUNDS[1], "west": BOUNDS[2], "east": BOUNDS[3]},
         "sources": {}, "updated_utc": dt.datetime.now(UTC).isoformat(),
     }
@@ -80,7 +80,7 @@ def main():
         }
         features.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [r["longitude"], r["latitude"]]}, "properties": props})
 
-    collection = {"type": "FeatureCollection", "name": "SCWRF surface observations", "metadata": report, "features": features}
+    collection = {"type": "FeatureCollection", "name": "SCWRFLocalCoast surface observations", "metadata": report, "features": features}
     tmp = out / "observations.geojson.tmp"
     tmp.write_text(json.dumps(collection, separators=(",", ":"), allow_nan=False) + "\n", encoding="utf-8")
     tmp.replace(out / "observations.geojson")

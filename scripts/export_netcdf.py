@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export compact, compressed hourly WRF diagnostics for the SCWRF live feed."""
+"""Export compact, compressed hourly WRF diagnostics for the SCWRFLocalCoast live feed."""
 import argparse
 import datetime as dt
 import json
@@ -52,7 +52,7 @@ def export_one(path, destination, cycle, hour):
         times = chartostring(src.variables["Times"][:])
         valid = str(times[0]).strip().replace("_", "T") + "Z"
         attrs = {
-            "source": "SCWRF / WRF-ARW",
+            "source": "SCWRFLocalCoast / WRF-ARW",
             "forecast_cycle": cycle,
             "forecast_hour": int(hour),
             "valid_time_utc": valid,
@@ -63,7 +63,7 @@ def export_one(path, destination, cycle, hour):
         }
 
     os.makedirs(os.path.dirname(destination), exist_ok=True)
-    fd, temporary = tempfile.mkstemp(prefix=".scwrf-", suffix=".nc", dir=os.path.dirname(destination))
+    fd, temporary = tempfile.mkstemp(prefix=".scwrflocalcoast-", suffix=".nc", dir=os.path.dirname(destination))
     os.close(fd)
     try:
         with Dataset(temporary, "w", format="NETCDF4") as out:
@@ -115,7 +115,7 @@ def main():
     os.makedirs(args.outdir, exist_ok=True)
     entries = []
     for hour, path in enumerate(sorted(args.wrfout)):
-        name = f"scwrf_f{hour:03d}.nc"
+        name = f"scwrflocalcoast_f{hour:03d}.nc"
         dest = os.path.join(args.outdir, name)
         if os.path.exists(dest):
             with Dataset(dest) as ds:
@@ -124,7 +124,7 @@ def main():
         else:
             entries.append(export_one(path, dest, args.cycle, hour))
     manifest = {
-        "model": "SCWRF",
+        "model": "SCWRFLocalCoast",
         "cycle": args.cycle,
         "updated_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "format": "NetCDF4 / deflate compression",
