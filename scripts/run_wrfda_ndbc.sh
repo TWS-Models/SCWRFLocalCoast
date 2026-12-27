@@ -23,10 +23,10 @@ test -x /opt/WRFDA/var/obsproc/obsproc.exe || {
 cp /opt/WRFDA/var/obsproc/obserr.txt "$WORK/obserr.txt"
 cp /opt/WRFDA/var/obsproc/msfc.tbl "$WORK/msfc.tbl"
 cp /opt/WRFDA/var/obsproc/obsproc.exe "$WORK/obsproc.exe"
-python3 - "$WORK/namelist.obsproc" "$CYCLE" "${NDBC_WINDOW_MINUTES:-60}" "$REF_LAT" "$REF_LON" "$TRUELAT1" "$TRUELAT2" "$E_SN" "$E_WE" "$DX" <<'PY'
+python3 - "$WORK/namelist.obsproc" "$CYCLE" "${NDBC_WINDOW_MINUTES:-60}" "$REF_LAT" "$REF_LON" "$TRUELAT1" "$TRUELAT2" "$STAND_LON" "$E_SN" "$E_WE" "$DX" <<'PY'
 import datetime as dt
 import sys
-path, text, window, ref_lat, ref_lon, true1, true2, e_sn, e_we, dx = sys.argv[1:]
+path, text, window, ref_lat, ref_lon, true1, true2, stand_lon, e_sn, e_we, dx = sys.argv[1:]
 cycle = dt.datetime.strptime(text, "%Y%m%d%H").replace(tzinfo=dt.timezone.utc)
 window = int(window)
 stamp = lambda t: t.strftime("%Y-%m-%d_%H:%M:%S")
@@ -77,7 +77,7 @@ namelist = f"""&record1
  truelat1 = {float(true1)},
  truelat2 = {float(true2)},
  moad_cen_lat = {float(ref_lat)},
- standard_lon = {float(ref_lon)},
+ standard_lon = {float(stand_lon)},
 /
 &record8
  idd = 1,

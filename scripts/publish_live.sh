@@ -157,7 +157,7 @@ while true; do
       docker run --rm --cpu-shares 128 --user "$(id -u):$(id -g)" -e MPLCONFIGDIR=/tmp -e FRAME_DATA_DIR=/work/frame_data -v "$PWD":/work "$IMAGE" \
         python3 /work/scripts/tiles.py /work/live_out/map "${files[@]/#//work/run/wrf/}" || echo "map layers failed"
       sync_progress "$cycle"
-      python3 scripts/publish_modeldata.py SCWRF "$cycle" running || echo "ModelData frame upload failed"
+      python3 scripts/publish_modeldata.py SCWRFLocalCoast "$cycle" running || echo "ModelData frame upload failed"
       done_frames=${#files[@]}
     fi
   fi
@@ -185,7 +185,7 @@ while true; do
   push_live
   if (( finished )); then
     final=failed; [[ "$(cat /tmp/wrf_exit)" == 0 ]] && final=complete
-    python3 scripts/publish_modeldata.py SCWRF "$CYCLE" "$final" || echo "ModelData frame upload failed"
+    python3 scripts/publish_modeldata.py SCWRFLocalCoast "$CYCLE" "$final" || echo "ModelData frame upload failed"
     break
   fi
   sleep 120

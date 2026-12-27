@@ -1,6 +1,6 @@
-# SCWRF
+# SCWRFLocalCoast
 
-A Southern California weather model using a 3.6-km Lambert Conformal grid, initialized from NOAA RAP (13-km CONUS native-level GRIB2). The regional grid is sized to cover the Central/Southern California coast from the San Luis Obispo area through Yuma, Arizona, with adjacent Pacific waters.
+A 1.2-km WRF model for the Southern California coast on a tilted Lambert Conformal grid, initialized from NOAA RAP. Copied from TWS-Models/SCWRF.
 
 ## Data assimilation
 
@@ -21,6 +21,6 @@ The manual forecast option is experimental; verify the WRFDA observation counts 
 
 ## Rebuilding the static geographic fields
 
-The horizontal grid has 311 west-east points by 156 south-north points at 3,600 m spacing. After changing these settings, run the **make-geo** workflow and publish the regenerated `static/geo_em.d01.nc` and domain preview before running a forecast.
+The horizontal grid has 411 by 171 points at 1,200 m spacing. After changing these settings, run the **make-geo** workflow and publish the regenerated `static/geo_em.d01.nc` and domain preview before running a forecast.
 
 If any calculations are incorrect, or things need to be fixed, please open an issue.

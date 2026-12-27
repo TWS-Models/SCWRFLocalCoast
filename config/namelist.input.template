@@ -37,7 +37,7 @@
  max_step_increase_pct    = 5,
  starting_time_step       = @TIME_STEP@,
  max_time_step            = @MAX_TIME_STEP@,
- min_time_step            = 10,
+ min_time_step            = 3,
  adaptation_domain        = 1,
  max_dom                  = 1,
  e_we                     = @E_WE@,

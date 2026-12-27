@@ -1,7 +1,7 @@
 <!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SCWRF live forecast</title>
+<title>SCWRF Local Coast live forecast</title>
 <style>
   body{font:15px/1.45 system-ui,sans-serif;max-width:1000px;margin:0 auto;padding:14px;color-scheme:light dark}
   progress{width:100%;height:18px}
@@ -11,7 +11,7 @@
   a{overflow-wrap:anywhere}
   #downloads li{margin:5px 0}
 </style>
-<h1>SCWRF live forecast</h1>
+<h1>SCWRF Local Coast live forecast</h1>
 <p id="status">Connecting to live forecast…</p>
 <progress id="bar" max="100" value="0"></progress>
 <div class="row">
@@ -33,7 +33,7 @@
 <p>Surface observations: <a id="obsgeo" href="#">GeoJSON</a> · <a id="metarcsv" href="#">METAR CSV</a> · <a id="buoycsv" href="#">Buoy CSV</a> · <a id="obsreport" href="#">Download status/report</a></p>
 <ul id="downloads"><li>Waiting for the first forecast output…</li></ul>
 <script>
-const BASE = 'https://raw.githubusercontent.com/TWS-Models/SCWRF/live/';
+const BASE = 'https://raw.githubusercontent.com/TWS-Models/SCWRFLocalCoast/live/';
 const $ = id => document.getElementById(id);
 let S = null;
 let DATA_BASE = BASE;

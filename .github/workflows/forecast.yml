@@ -106,11 +106,7 @@ jobs:
             return 0
           }
           hours_for_cycle() {
-            local h=$((10#${1:8:2}))
-            if (( h % 6 == 0 )); then echo 24
-            elif (( h % 3 == 0 )); then echo 18
-            else echo "${FCST_HOURS:-12}"
-            fi
+            echo "${FCST_HOURS:-12}"
           }
           valid_cycle() {
             [[ "$1" =~ ^[0-9]{10}$ ]] || return 1
@@ -363,7 +359,7 @@ jobs:
           token: ${{ secrets.MODELDATA_TOKEN }}
           path: modeldata
 
-      - name: Publish SCWRF to ModelData
+      - name: Publish SCWRFLocalCoast to ModelData
         env:
           MODELDATA_TOKEN: ${{ secrets.MODELDATA_TOKEN }}
           GH_TOKEN: ${{ secrets.MODELDATA_TOKEN }}
@@ -376,22 +372,22 @@ jobs:
             "$RUNNER_TEMP/scwrf-live"
 
           mapfile -t netcdf_files < <(find "$RUNNER_TEMP/scwrf-live/netcdf" -maxdepth 1 -type f -name '*.nc' -size +0c | sort)
-          if ((${#netcdf_files[@]} == 0)); then echo "::error::No NetCDF files found in the SCWRF live branch root netcdf/ directory"; exit 1; fi
+          if ((${#netcdf_files[@]} == 0)); then echo "::error::No NetCDF files found in the SCWRFLocalCoast live branch root netcdf/ directory"; exit 1; fi
 
-          tag="scwrf-${CYCLE}"
+          tag="scwrflocalcoast-${CYCLE}"
           release_repo="Temecula-Weather-Service/ModelData"
           if gh release view "$tag" --repo "$release_repo" >/dev/null 2>&1; then
             gh release upload "$tag" "${netcdf_files[@]}" --repo "$release_repo" --clobber
           else
             gh release create "$tag" "${netcdf_files[@]}" \
               --repo "$release_repo" \
-              --title "SCWRF ${CYCLE} forecast" \
-              --notes "SCWRF ${FORECAST_HOURS}-hour forecast initialized at ${CYCLE} UTC. Hourly NetCDF forecast files are attached to this release."
+              --title "SCWRFLocalCoast ${CYCLE} forecast" \
+              --notes "SCWRFLocalCoast ${FORECAST_HOURS}-hour forecast initialized at ${CYCLE} UTC. Hourly NetCDF forecast files are attached to this release."
           fi
 
-          mkdir -p modeldata/SCWRF/forecast/latest
-          rm -rf modeldata/SCWRF/forecast/latest/site
-          cp -a out/site modeldata/SCWRF/forecast/latest/site
+          mkdir -p modeldata/SCWRFLocalCoast/forecast/latest
+          rm -rf modeldata/SCWRFLocalCoast/forecast/latest/site
+          cp -a out/site modeldata/SCWRFLocalCoast/forecast/latest/site
 
           TAG="$tag"
           export CYCLE FORECAST_HOURS TAG
@@ -406,27 +402,27 @@ jobs:
           files = sorted((Path(os.environ["RUNNER_TEMP"]) / "scwrf-live" / "netcdf").glob("*.nc"))
           base = f"https://github.com/Temecula-Weather-Service/ModelData/releases/download/{tag}/"
           manifest = {
-              "model": "SCWRF",
+              "model": "SCWRFLocalCoast",
               "cycle": cycle,
               "cycle_time_utc": datetime.strptime(cycle, "%Y%m%d%H").replace(tzinfo=timezone.utc).isoformat(),
               "forecast_hours": int(os.environ["FORECAST_HOURS"]),
               "generated_at": datetime.now(timezone.utc).isoformat(),
               "release_tag": tag,
-              "site_url": "https://models.temeculaweatherservice.com/SCWRF/forecast/latest/site/",
+              "site_url": "https://models.temeculaweatherservice.com/SCWRFLocalCoast/forecast/latest/site/",
               "netcdf": [
                   {"filename": p.name, "url": base + p.name}
                   for p in files
               ],
           }
-          out = Path("modeldata/latest/SCWRF.json")
+          out = Path("modeldata/latest/SCWRFLocalCoast.json")
           out.parent.mkdir(parents=True, exist_ok=True)
           out.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
           PY
 
           git -C modeldata config user.name "github-actions[bot]"
           git -C modeldata config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C modeldata add SCWRF/forecast/latest/site latest/SCWRF.json
-          git -C modeldata commit -m "Publish SCWRF ${CYCLE} forecast"
+          git -C modeldata add SCWRFLocalCoast/forecast/latest/site latest/SCWRFLocalCoast.json
+          git -C modeldata commit -m "Publish SCWRFLocalCoast ${CYCLE} forecast"
           git -C modeldata push origin HEAD:main
 
 
