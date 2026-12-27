@@ -2,8 +2,6 @@ name: verify-forecasts
 
 # Scores finished forecasts against weather stations. Results: the "verification" branch.
 on:
-  schedule:
-    - cron: "37 14 * * *"
   workflow_dispatch:
 
 permissions:

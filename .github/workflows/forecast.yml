@@ -1,10 +1,6 @@
 name: wrf-forecast
 
 on:
-  schedule:
-    # One run per 3-hourly cycle. The planner starts before RAP has finished
-    # posting and waits for it, so the model starts as soon as the data is there.
-    - cron: "45 0,3,6,9,12,15,18,21 * * *"
   workflow_dispatch:
     inputs:
       cycle:
