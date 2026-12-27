@@ -1,6 +1,10 @@
 name: wrf-forecast
 
 on:
+  schedule:
+    # 00, 06, 12 and 18Z runs (cron is in UTC). The planner starts before RAP has
+    # finished posting and waits for it.
+    - cron: "45 0,6,12,18 * * *"
   workflow_dispatch:
     inputs:
       cycle:
@@ -123,9 +127,9 @@ jobs:
             HOURS="${REQUESTED_HOURS:-$(hours_for_cycle "$SELECTED")}"
             check_cycle "$SELECTED" "$HOURS" || { echo "Requested RAP cycle $SELECTED is incomplete; refusing to start WPS."; exit 1; }
           elif [[ "$EVENT_NAME" == schedule ]]; then
-            # The 3-hourly cycle this run is for. Counting back 45 minutes keeps
+            # The 6-hourly cycle this run is for. Counting back 45 minutes keeps
             # the right one even when GitHub starts the job a couple of hours late.
-            target=$(( ($(date -u +%s) - 2700) / 10800 * 10800 ))
+            target=$(( ($(date -u +%s) - 2700) / 21600 * 21600 ))
             SELECTED=$(date -u -d "@$target" +%Y%m%d%H)
             HOURS="${REQUESTED_HOURS:-$(hours_for_cycle "$SELECTED")}"
             deadline=$(( $(date +%s) + 5400 ))
