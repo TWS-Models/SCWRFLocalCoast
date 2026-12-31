@@ -1,7 +1,7 @@
 {
   "model": "SCWRFLocalCoast",
   "cycle": "2026123118",
-  "updated_utc": "2026-12-31T20:28:25.359801+00:00",
+  "updated_utc": "2026-12-31T20:31:00.172736+00:00",
   "format": "NetCDF4 / deflate compression",
   "files": [
     {
@@ -23,6 +23,11 @@
       "hour": 3,
       "valid_time_utc": "2026-12-31T21:00:00Z",
       "file": "scwrflocalcoast_f003.nc"
+    },
+    {
+      "hour": 4,
+      "valid_time_utc": "2026-12-31T22:00:00Z",
+      "file": "scwrflocalcoast_f004.nc"
     }
   ]
 }
